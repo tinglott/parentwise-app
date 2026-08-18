@@ -3,17 +3,469 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ParentWise - ADHD Support for Parents</title>
-  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <title>ParentWise - Parenting Wisdom & Support</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(135deg, #e0e7ff 0%, #ddd6fe 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 3px solid #6366f1;
+    }
+    
+    .header h1 {
+      font-size: 2.5em;
+      color: #4f46e5;
+      margin-bottom: 10px;
+    }
+    
+    .header p {
+      font-size: 1em;
+      color: #666;
+    }
+    
+    .nav {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    
+    .nav button {
+      padding: 12px 16px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95em;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      background: white;
+      color: #666;
+      border: 2px solid #e0e7ff;
+    }
+    
+    .nav button.active {
+      background: #6366f1;
+      color: white;
+      border-color: #6366f1;
+    }
+    
+    .nav button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(99, 102, 241, 0.2);
+    }
+    
+    .tab-content {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .stat-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #f3f4f6;
+      padding: 20px;
+      border-radius: 8px;
+      border: 2px solid #e5e7eb;
+      text-align: center;
+    }
+    
+    .stat-icon {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+    
+    .stat-value {
+      font-size: 2em;
+      font-weight: bold;
+      color: #4f46e5;
+    }
+    
+    .stat-label {
+      font-size: 0.9em;
+      color: #666;
+      margin-top: 5px;
+    }
+    
+    .tip-display {
+      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 20px;
+      border: 2px solid #e0e7ff;
+    }
+    
+    .tip-display h3 {
+      color: #4f46e5;
+      margin-bottom: 15px;
+    }
+    
+    .tip-display p {
+      font-size: 1.1em;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 15px;
+    }
+    
+    .tip-btn {
+      background: #6366f1;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    
+    .tip-btn:hover {
+      background: #4f46e5;
+      transform: scale(1.05);
+    }
+    
+    .input-group {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .input-group input {
+      flex: 1;
+      padding: 12px;
+      border: 2px solid #e5e7eb;
+      border-radius: 8px;
+      font-size: 1em;
+    }
+    
+    .input-group button {
+      padding: 12px 24px;
+      background: #6366f1;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    
+    .input-group button:hover {
+      background: #4f46e5;
+    }
+    
+    .tip-card {
+      background: linear-gradient(135deg, #eef2ff, #f3f4f6);
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      border: 2px solid #e0e7ff;
+    }
+    
+    .tip-card h3 {
+      color: #4f46e5;
+      margin-bottom: 10px;
+    }
+    
+    .tip-card p {
+      color: #333;
+      line-height: 1.6;
+    }
+    
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+    
+    .activity-card {
+      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 2px solid #e0e7ff;
+    }
+    
+    .activity-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(99, 102, 241, 0.2);
+    }
+    
+    .activity-icon {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+    
+    .activity-title {
+      font-weight: bold;
+      color: #4f46e5;
+      margin-bottom: 5px;
+    }
+    
+    .activity-desc {
+      font-size: 0.85em;
+      color: #666;
+    }
+    
+    .checklist {
+      margin-top: 20px;
+    }
+    
+    .checklist-item {
+      background: #f3f4f6;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      border: 2px solid #e5e7eb;
+    }
+    
+    .checklist-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+    }
+    
+    .checklist-item label {
+      cursor: pointer;
+      flex: 1;
+    }
+    
+    .checklist-item.checked label {
+      text-decoration: line-through;
+      color: #999;
+    }
   </style>
 </head>
 <body>
-  <div id="root"></div>
-  <script type="text/babel" src="app.jsx"></script>
+  <div class="container">
+    <div class="header">
+      <h1>👨‍👩‍👧‍👦 ParentWise</h1>
+      <p>Real parenting wisdom & supportive strategies. 🆓 Completely Free</p>
+    </div>
+    
+    <div class="nav">
+      <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+      <button class="nav-btn" data-tab="tips">Parenting Tips</button>
+      <button class="nav-btn" data-tab="activities">Fun Activities</button>
+      <button class="nav-btn" data-tab="checklist">Daily Checklist</button>
+      <button class="nav-btn" data-tab="challenges">Challenge Ideas</button>
+    </div>
+    
+    <!-- Dashboard Tab -->
+    <div class="tab-content active" id="dashboard">
+      <h2>📊 Your Parenting Progress</h2>
+      <div class="dashboard-grid">
+        <div class="stat-card">
+          <div class="stat-icon">⭐</div>
+          <div class="stat-value" id="tasksCompleted">0</div>
+          <div class="stat-label">Tasks Completed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👨‍👩‍👧</div>
+          <div class="stat-value" id="familyMoments">0</div>
+          <div class="stat-label">Family Moments</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💪</div>
+          <div class="stat-value" id="growthDays">0</div>
+          <div class="stat-label">Growth Days</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Tips Tab -->
+    <div class="tab-content" id="tips">
+      <h2>💡 Parenting Tips & Strategies</h2>
+      <div class="tip-display">
+        <h3 id="tipTitle">Consistency is Key</h3>
+        <p id="tipText">Children thrive with routines. Set clear, loving boundaries and stick to them.</p>
+        <button class="tip-btn" onclick="nextTip()">Next Tip →</button>
+      </div>
+      <div id="tipsContainer"></div>
+    </div>
+    
+    <!-- Activities Tab -->
+    <div class="tab-content" id="activities">
+      <h2>🎮 Fun Family Activities</h2>
+      <div class="activity-grid" id="activitiesGrid"></div>
+    </div>
+    
+    <!-- Daily Checklist Tab -->
+    <div class="tab-content" id="checklist">
+      <h2>✅ Daily Parent Checklist</h2>
+      <div class="input-group">
+        <input type="text" id="newTask" placeholder="Add a daily task...">
+        <button onclick="addTask()">Add Task</button>
+      </div>
+      <div class="checklist" id="checklistItems"></div>
+    </div>
+    
+    <!-- Challenges Tab -->
+    <div class="tab-content" id="challenges">
+      <h2>🏆 Parenting Challenges</h2>
+      <p style="margin-bottom: 20px; color: #666;">Try these challenges to strengthen your parenting journey:</p>
+      <div id="challengesContainer"></div>
+    </div>
+  </div>
+  
+  <script>
+    const parentingTips = [
+      { title: 'Consistency is Key', text: 'Children thrive with routines. Set clear, loving boundaries and stick to them.' },
+      { title: 'Listen First', text: 'Before correcting, really listen to your child. Understanding comes before discipline.' },
+      { title: 'Model Behavior', text: 'Kids watch everything you do. Show them the person you want them to become.' },
+      { title: 'Praise Effort', text: 'Focus on effort, not just results. "I love how hard you tried" matters more than "You\'re so smart."' },
+      { title: 'Take Breaks', text: 'You can\'t pour from an empty cup. Taking time for yourself makes you a better parent.' },
+      { title: 'Ask Questions', text: 'Instead of lecturing, ask questions. Help your child think through problems.' },
+      { title: 'Validate Feelings', text: 'All feelings are valid. It\'s the actions we guide. Say "I see you\'re upset" before redirecting.' },
+      { title: 'Laugh Together', text: 'Humor bonds families. Don\'t take every moment so seriously.' },
+    ];
+    
+    const activities = [
+      { icon: '🧩', title: 'Game Night', desc: 'Board games & laughter' },
+      { icon: '🍳', title: 'Cook Together', desc: 'Make a family meal' },
+      { icon: '🚶‍♀️', title: 'Nature Walk', desc: 'Explore outdoors' },
+      { icon: '📚', title: 'Story Time', desc: 'Read together' },
+      { icon: '🎨', title: 'Art Project', desc: 'Create something fun' },
+      { icon: '⚽', title: 'Play Sports', desc: 'Stay active together' },
+      { icon: '🎵', title: 'Dance Party', desc: 'Let loose & move' },
+      { icon: '🏕️', title: 'Adventure Day', desc: 'Try something new' },
+    ];
+    
+    const challenges = [
+      { name: '7-Day Presence Challenge', desc: 'Put phone away during family time for 7 days' },
+      { name: '5-Compliments Challenge', desc: 'Give each child 5 genuine compliments daily' },
+      { name: '10-Minute Connection', desc: 'Spend 10 minutes 1-on-1 with each child daily' },
+      { name: 'Listening Challenge', desc: 'Let kids talk for 5 minutes without interrupting' },
+      { name: 'Adventure Challenge', desc: 'Try one new activity together this week' },
+    ];
+    
+    let tipIndex = 0;
+    let tasks = [];
+    
+    // Tab switching
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const tab = this.dataset.tab;
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        document.getElementById(tab).classList.add('active');
+      });
+    });
+    
+    // Tips
+    function nextTip() {
+      tipIndex = (tipIndex + 1) % parentingTips.length;
+      const tip = parentingTips[tipIndex];
+      document.getElementById('tipTitle').textContent = tip.title;
+      document.getElementById('tipText').textContent = tip.text;
+    }
+    
+    function renderAllTips() {
+      const container = document.getElementById('tipsContainer');
+      container.innerHTML = parentingTips.map((tip, idx) => `
+        <div class="tip-card">
+          <h3>${tip.title}</h3>
+          <p>${tip.text}</p>
+        </div>
+      `).join('');
+    }
+    
+    // Activities
+    function renderActivities() {
+      const grid = document.getElementById('activitiesGrid');
+      grid.innerHTML = activities.map(act => `
+        <div class="activity-card">
+          <div class="activity-icon">${act.icon}</div>
+          <div class="activity-title">${act.name}</div>
+          <div class="activity-desc">${act.desc}</div>
+        </div>
+      `).join('');
+    }
+    
+    // Checklist
+    function addTask() {
+      const input = document.getElementById('newTask');
+      const text = input.value.trim();
+      if (text) {
+        tasks.push({ id: Date.now(), text, completed: false });
+        input.value = '';
+        renderChecklist();
+      }
+    }
+    
+    function toggleTask(id) {
+      const task = tasks.find(t => t.id === id);
+      if (task) task.completed = !task.completed;
+      renderChecklist();
+    }
+    
+    function renderChecklist() {
+      const container = document.getElementById('checklistItems');
+      container.innerHTML = tasks.map(task => `
+        <div class="checklist-item ${task.completed ? 'checked' : ''}">
+          <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${task.id})">
+          <label onclick="toggleTask(${task.id})">${task.text}</label>
+        </div>
+      `).join('');
+      document.getElementById('tasksCompleted').textContent = tasks.filter(t => t.completed).length;
+    }
+    
+    // Challenges
+    function renderChallenges() {
+      const container = document.getElementById('challengesContainer');
+      container.innerHTML = challenges.map(ch => `
+        <div class="tip-card">
+          <h3>🏆 ${ch.name}</h3>
+          <p>${ch.desc}</p>
+          <button class="tip-btn" onclick="alert('Challenge started! ${ch.name}')">Start Challenge</button>
+        </div>
+      `).join('');
+    }
+    
+    // Initialize
+    renderAllTips();
+    renderActivities();
+    renderChallenges();
+    renderChecklist();
+  </script>
 </body>
 </html>
